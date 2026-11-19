@@ -19,6 +19,7 @@ Class cligaDataDictionary is a DataDictionary
         Set Key_Field_State Field liga.ID to True
 
         Set Field_Option Field liga.Nombre DD_REQUIRED to True
+        Set Field_Option Field liga.Nombre DD_DISPLAYONLY to True
         Set Field_Label_Short Field liga.Nombre to "Liga"
         Set Status_Help Field liga.Nombre to "Nombre de la liga."
 

@@ -20,6 +20,7 @@ Class cposicionDataDictionary is a DataDictionary
 
         Set Field_Label_Short Field posicion.Nombre to "Posición"
         Set Field_Option Field posicion.Nombre DD_REQUIRED to True
+        Set Field_Option Field posicion.Nombre DD_DISPLAYONLY to True
 
     End_Procedure
 
