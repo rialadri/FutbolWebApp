@@ -113,7 +113,18 @@ Object oZoomEntrenador is a cWebView
             End_Procedure
 
         End_Object 
+        
+        Object oDespedirBtn is a cWebMenuItem
+            Set psCaption to "Despedir"
+            Set psCSSClass to "WebDeleteMenuItem"
 
+            Procedure OnClick
+                Send Clear of oequipo_DD
+                Send Request_Save
+            End_Procedure
+
+        End_Object
+        
         Object oCancelChangesBtn is a cWebMenuItem
             Set psCSSClass to "WebIcon_Refresh"
             Set psCaption to "Clear Changes"
@@ -129,16 +140,17 @@ Object oZoomEntrenador is a cWebView
         tWebNavigateData NavigateData
         Boolean bHasRecord
         Handle hoDD
+        Integer iEquipo
 
         Get Server to hoDD
         Get GetNavigateData to NavigateData
         Get HasRecord of hoDD to bHasRecord
 
-        // let's hide all buttons and then Show the ones we want
         WebSet pbRender of oEditBtn to False
         WebSet pbRender of oSaveBtn to False
         WebSet pbRender of oCancelChangesBtn to False
         WebSet pbRender of oDeleteBtn to False
+        WebSet pbRender of oDespedirBtn to False
 
         If (NavigateData.bReadOnly) Begin
             WebSet pbRender of oEditBtn to True
@@ -147,39 +159,21 @@ Object oZoomEntrenador is a cWebView
             WebSet pbRender of oSaveBtn to True
             WebSet pbRender of oCancelChangesBtn to True
             WebSet pbRender of oDeleteBtn to bHasRecord
+            Get Field_Current_Value of hoDD Field entrenador.EquipoID to iEquipo
+            WebSet pbRender of oDespedirBtn to (bHasRecord and iEquipo <> 0)
         End
     End_Procedure
-
+    
     Procedure OnViewSaved Handle hoServer Boolean bChanged
-        // Close after save
         Send NavigateClose Self
     End_Procedure
 
-    // this will close the view after a delete
     Procedure OnViewDeleted Handle hoDDO
         Send NavigateClose Self
     End_Procedure
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
-        Case Begin
-            Case (NavigateData.eNavigateType = nfFromMain)
-                // If from main, this is a propbably a main file Select to Zoom.
-                Case Break
-
-            Case (NavigateData.eNavigateType = nfFromParent)
-                // If from parent, this is a constrained drill down.
-                Case Break
-
-            Case (NavigateData.eNavigateType = nfFromChild)
-                // If from child, this is a probably a parent Zoom from a Zoom.
-                Case Break
-
-            Case Else // must be nfUndefined
-
-        Case End
-
         Send SetActionButtons
-
     End_Procedure
 
-End_Object 
+End_Object
