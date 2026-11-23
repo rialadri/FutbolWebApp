@@ -1,4 +1,5 @@
 ﻿Use DataDict.pkg
+Use NacionalidadTable.pkg
 
 Open entrenador
 Open equipo
@@ -28,6 +29,8 @@ Class centrenadorDataDictionary is a DataDictionary
         Set Field_Label_Short Field entrenador.Apellido to "Apellido"
 
         Set Field_Label_Short Field entrenador.Nacionalidad to "Nacionalidad"
+        
+        Set Field_Value_Table Field entrenador.Nacionalidad to oNacionalidadTable
 
         Set Field_Label_Short Field entrenador.EquipoID to "Equipo"
 

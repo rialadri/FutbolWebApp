@@ -1,4 +1,5 @@
 ﻿Use DataDict.pkg
+Use NacionalidadTable.pkg
 
 Open jugador
 Open jugadorposicion
@@ -32,6 +33,8 @@ Class cjugadorDataDictionary is a DataDictionary
         Set Field_Label_Short Field jugador.Apellido to "Apellido"
 
         Set Field_Label_Short Field jugador.Nacionalidad to "Nacionalidad"
+        
+        Set Field_Value_Table Field jugador.Nacionalidad to oNacionalidadTable
 
         Set Field_Label_Short Field jugador.EquipoID to "Equipo"
 
