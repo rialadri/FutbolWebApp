@@ -30,5 +30,26 @@ Class cequipoDataDictionary is a DataDictionary
         Set Field_Label_Short Field equipo.LigaID to "Liga"
 
     End_Procedure
+    
+    Procedure Update
+        Forward Send Update
+        Add 1 to liga.Equipos
+    End_Procedure
+
+    Procedure Backout
+        Forward Send Backout
+        Subtract 1 from liga.Equipos
+    End_Procedure
+    
+        Function Validate_Save Returns Integer
+        Integer iRetVal
+        Forward Get Validate_Save to iRetVal
+        If (iRetVal <> 0) Function_Return iRetVal
+
+        If (liga.Equipos > liga.EquiposMax) Begin
+            Send UserError "La liga ya tiene el máximo de equipos." "Equipos"
+            Function_Return 1
+        End
+    End_Function
 
 End_Class
