@@ -148,6 +148,9 @@ Object oZoomEntrenador is a cWebView
         Get GetNavigateData to NavigateData
         Get HasRecord of hoDD to bHasRecord
 
+        WebSet pbReadOnly of oentrenadorNombre to bHasRecord
+        WebSet pbReadOnly of oentrenadorApellido to bHasRecord
+
         WebSet pbRender of oEditBtn to False
         WebSet pbRender of oSaveBtn to False
         WebSet pbRender of oCancelChangesBtn to False
