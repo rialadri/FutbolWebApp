@@ -42,10 +42,12 @@ Class cequipoDataDictionary is a DataDictionary
     
         Function Validate_Save Returns Integer
         Integer iRetVal
+        Boolean bChanged
         Forward Get Validate_Save to iRetVal
         If (iRetVal <> 0) Function_Return iRetVal
 
-        If (liga.Equipos > liga.EquiposMax) Begin
+        Get Changed_State to bChanged
+        If (bChanged and (liga.Equipos > liga.EquiposMax)) Begin
             Send UserError "La liga ya tiene el máximo de equipos." "Equipos"
             Function_Return 1
         End

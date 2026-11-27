@@ -16,6 +16,7 @@ Use cequipoDataDictionary.dd
 Use cjugadorDataDictionary.dd
 Use cWebButton.pkg
 Use SelectPosicion.wo
+Use SelectJugadorPosicion.wo
 
 Object oZoomJugador is a cWebView
     Set piColumnCount to 12
@@ -84,12 +85,12 @@ Object oZoomJugador is a cWebView
             End_Procedure
         End_Object 
 
-        Object oWebButton1 is a cWebButton
+        Object oPosicionesBtn is a cWebButton
             Set piColumnSpan to 3
-            Set psCaption to "Ver Posiciones"
-            
-        WebRegisterPath ntNavigateForwardCustom oSelectPosicion
-        
+            Set psCaption to "Editar posiciones"
+
+            WebRegisterPath ntNavigateForward oSelectJugadorPosicion
+
             Procedure OnClick
                 Send NavigatePath
             End_Procedure
@@ -157,6 +158,7 @@ Object oZoomJugador is a cWebView
         WebSet pbRender of oSaveBtn to False
         WebSet pbRender of oCancelChangesBtn to False
         WebSet pbRender of oDeleteBtn to False
+        WebSet pbRender of oPosicionesBtn to bHasRecord
 
         If (NavigateData.bReadOnly) Begin
             WebSet pbRender of oEditBtn to True
