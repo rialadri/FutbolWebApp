@@ -42,7 +42,6 @@ Object oSelectJugadorPosicion is a cWebView
         Set Constrain_File To jugador.File_Number
     End_Object 
 
-    // DD aparte para la lista de todas las posiciones
     Object oposicionTotales_DD is a cposicionDataDictionary
     End_Object 
 
@@ -65,7 +64,7 @@ Object oSelectJugadorPosicion is a cWebView
 
             Object oposicionNombre is a cWebColumn
                 Entry_Item posicion.Nombre
-                Set psCaption to "Posición"
+                Set psCaption to "Posicion"
                 Set piWidth to 100
             End_Object 
         End_Object 
@@ -80,7 +79,7 @@ Object oSelectJugadorPosicion is a cWebView
 
                 Get HasRecord of ojugadorposicion_DD to bHasRecord
                 If (not(bHasRecord)) Begin
-                    Send UserError "Selecciona una posición del jugador" "Posiciones"
+                    Send UserError "Selecciona una posicion del jugador" "Posiciones"
                     Procedure_Return
                 End
 
@@ -100,21 +99,20 @@ Object oSelectJugadorPosicion is a cWebView
 
                 Get HasRecord of oposicionTotales_DD to bHasRecord
                 If (not(bHasRecord)) Begin
-                    Send UserError "Selecciona una posición de la lista" "Posiciones"
+                    Send UserError "Selecciona una posicion de la lista" "Posiciones"
                     Procedure_Return
                 End
 
                 Get Field_Current_Value of oposicionTotales_DD Field posicion.ID to iPosicionID
                 Get Field_Current_Value of ojugador_DD Field jugador.ID to iJugadorID
 
-                // Comprobar si el jugador ya tiene esa posición (indice 2: JugadorID + PosicionID)
                 Send Request_Clear of ojugadorposicion_DD
                 Move iJugadorID to jugadorposicion.JugadorID
                 Move iPosicionID to jugadorposicion.PosicionID
                 Send Request_Find of ojugadorposicion_DD EQ jugadorposicion.File_Number 2
 
                 If (Found) Begin
-                    Send UserError "El jugador ya tiene esta posición" "Posiciones"
+                    Send UserError "El jugador ya tiene esta posicion" "Posiciones"
                     Procedure_Return
                 End
 
@@ -141,7 +139,7 @@ Object oSelectJugadorPosicion is a cWebView
 
             Object oposicionNombreJugador is a cWebColumn
                 Entry_Item posicion.Nombre
-                Set psCaption to "Posición"
+                Set psCaption to "Posicion"
                 Set piWidth to 100
             End_Object 
         End_Object 
@@ -165,7 +163,6 @@ Object oSelectJugadorPosicion is a cWebView
 
         Case End
 
-        // La lista de todas las posiciones no depende del jugador, hay que cargarla
         Send RefreshListFromDD of oListaPosicionesTotales
 
         Send SetHeaderCaption ("Posiciones de: " + Trim(jugador.Nombre) * Trim(jugador.Apellido))
