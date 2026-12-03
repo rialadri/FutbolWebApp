@@ -1,0 +1,73 @@
+﻿Use cWebView.pkg
+Use cWebGroup.pkg
+Use cWebFileUploadButton.pkg
+Use cWebDragDropFileHelper.pkg
+
+Object oSubirFiles is a cWebView
+    Set psCaption to "Subir PDFs"
+    Set piColumnCount to 12
+    Set piMaxWidth to 1024
+
+    Function CarpetaPdfs Returns String
+        String sHome
+        Get psHome of (phoWorkspace(ghoApplication)) to sHome
+        If (Right(sHome, 1) <> "\") Move (sHome + "\") to sHome
+        Function_Return (sHome + "Pdfs\")
+    End_Function
+
+    Function EsPdf String sFileName String sMime Returns Boolean
+        Boolean bExtensionOk bMimeOk
+        Move (Lowercase(Right(sFileName, 4)) = ".pdf") to bExtensionOk
+        Move ((sMime = "") or (Lowercase(sMime) = "application/pdf")) to bMimeOk
+        Function_Return (bExtensionOk and bMimeOk)
+    End_Function
+
+    Procedure End_Construct_Object
+        Forward Send End_Construct_Object
+        Send RegisterUploadFolder of ghoWebResourceManager (CarpetaPdfs(Self))
+    End_Procedure
+
+    Object oSubirBlanco is a cWebFileUploadButton
+        Set psCaption to "Subir PDF a 'blanco'"
+        Set piColumnSpan to 4
+        Set psAccept to "application/pdf,.pdf"
+
+        Function OnFileUpload String sFileName BigInt iBytes String sMime Returns String
+            If (not(EsPdf(Self, sFileName, sMime))) Begin
+                Send ShowInfoBox "Solo se pueden subir archivos PDF." "Archivo no válido"
+                Function_Return ""
+            End
+            Function_Return (CarpetaPdfs(Self) + "blanco\" + sFileName)
+        End_Function
+    End_Object
+
+    Object oGrupoBlanco is a cWebGroup
+        Set psCaption to "Blanco"
+        Set piColumnIndex to 0
+        Set piColumnSpan to 6
+        Set psCSSClass to "ZonaDrop"
+    End_Object
+
+    Object oGrupoNegro is a cWebGroup
+        Set psCaption to "Negro"
+        Set piColumnIndex to 6
+        Set piColumnSpan to 6
+        Set psCSSClass to "ZonaDrop"
+    End_Object
+
+    Object oDragDropPdfs is a cWebDragDropFileHelper
+        Send RegisterDropTarget oGrupoBlanco C_WebDropOnControl
+        Send RegisterDropTarget oGrupoNegro  C_WebDropOnControl
+
+        Function OnFileDrop String sFileName BigInt iBytes String sMime Handle hoDropTarget WebDropPosition eDropPosition Returns String
+            If (not(EsPdf(Self, sFileName, sMime))) Begin
+                Send ShowInfoBox "Solo se pueden subir archivos PDF." "Archivo no válido"
+                Function_Return ""
+            End
+            If (hoDropTarget = oGrupoBlanco) Function_Return (CarpetaPdfs(Self) + "blanco\" + sFileName)
+            If (hoDropTarget = oGrupoNegro)  Function_Return (CarpetaPdfs(Self) + "negro\" + sFileName)
+            Function_Return ""
+        End_Function
+    End_Object
+
+End_Object

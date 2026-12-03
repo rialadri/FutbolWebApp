@@ -30,3 +30,6 @@ url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=sw
 .Tile .Tile_Subtitle { font-family: 'Montserrat', sans-serif; }
 .Verde.Tile .Tile_Title, .Azul.Tile .Tile_Title,
 .Verde.Tile .Tile_Subtitle, .Azul.Tile .Tile_Subtitle { top: 0; }
+.ZonaDrop {
+    min-height: 200px;
+}
