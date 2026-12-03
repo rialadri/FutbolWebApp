@@ -1,35 +1,164 @@
-﻿@import
-url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
-.Verde.Tile .WebCon_Sizer { background: #2e7d32; }
-.Verde.Tile:hover .WebCon_Sizer { background: #1b5e20; }
+html:root {
+    --df-MainDark:    #1b5e20;
+    --df-MainRegular: #2e7d32;
+    --df-MainMedium:  #388e3c;
+    --df-MainLight:   #43a047;
+    --df-MainLight2:  #a5d6a7;
+    --df-MainLight3:  #c8e6c9;
+    --df-MainLight4:  #e8f5e9;
 
-.Azul.Tile .WebCon_Sizer { background: #1565c0; }
-.Azul.Tile:hover .WebCon_Sizer { background: #0d47a1; }
+    --df-TxtFont: 'Montserrat', Arial, Helvetica, sans-serif;
 
-.Verde.Tile .Tile_Title, .Azul.Tile .Tile_Title,
-.Verde.Tile .Tile_Subtitle, .Azul.Tile .Tile_Subtitle { color: #ffffff; }
+    --df-BtnBorderRadius: 6px;
+    --df-BtnHeight: 32px;
+    --df-FrmBorderRadius: 4px;
+    --df-CtrBorderRadius: 6px;
 
-.Verde.Tile .WebCon_Sizer, .Azul.Tile .WebCon_Sizer {
-    border-radius: 8px;
-    transition: transform 0.15s, background 0.15s;
+    --fwa-verde: #2e7d32;
+    --fwa-verde-oscuro: #1b5e20;
+    --fwa-azul: #1565c0;
+    --fwa-azul-oscuro: #0d47a1;
+    --fwa-fondo: #f4f7f5;
 }
-.Verde.Tile:hover .WebCon_Sizer, .Azul.Tile:hover .WebCon_Sizer {
-    filter: brightness(1.15);
-    cursor: pointer;
+
+body,
+body .WebApp {
+    background-color: var(--fwa-fondo);
 }
-.Verde.Tile .WebCon_Sizer, .Azul.Tile .WebCon_Sizer {
+
+.HeaderPanel.WebPanel .WebContainer {
+    background-color: var(--fwa-verde);
+}
+
+.WebApp .HeaderPanel.WebPanel .WebContainer .WebButton.WebMenuButton button:before,
+.WebApp .HeaderPanel.WebPanel .WebContainer .WebButton.WebBack_Icon button:before,
+.WebApp .HeaderPanel.WebPanel .WebActionBar.WebToolBar span.WebItm_Icon:before {
+    color: #ffffff;
+}
+
+.WebApp .HeaderPanel.WebPanel .WebContainer .WebControl.WebMenuButton button:hover,
+.WebApp .HeaderPanel.WebPanel .WebContainer .WebControl.WebMenuButton button:focus,
+.WebApp .HeaderPanel.WebPanel .WebButton.Web_Enabled button:hover,
+.WebApp .HeaderPanel.WebPanel .WebButton.Web_Enabled button:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.HeaderPanel .WebBreadcrumb .WebCrumbs_DropDown div.WebCrumb_Caption {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.TilesGroup .Tile .Tile_Title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.3em;
+}
+
+.TilesGroup .Tile .Tile_Subtitle {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.Tile .Tile_Subtitle:empty {
+    display: none;
+}
+
+.Verde.Tile .WebCon_Sizer,
+.Azul.Tile .WebCon_Sizer {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-.Tile .Tile_Subtitle:empty { display: none; }
 
-.Tile .Tile_Title { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 1.3em; }
-.Tile .Tile_Subtitle { font-family: 'Montserrat', sans-serif; }
+.Verde.Tile .WebCon_Sizer { background: linear-gradient(135deg, var(--fwa-verde), var(--fwa-verde-oscuro)); }
+.Azul.Tile .WebCon_Sizer  { background: linear-gradient(135deg, var(--fwa-azul),  var(--fwa-azul-oscuro)); }
+
+.Verde.Tile:hover .WebCon_Sizer,
+.Azul.Tile:hover .WebCon_Sizer {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.20);
+    cursor: pointer;
+}
+
+.Verde.Tile:active .WebCon_Sizer,
+.Azul.Tile:active .WebCon_Sizer {
+    transform: translateY(0) scale(0.98);
+}
+
 .Verde.Tile .Tile_Title, .Azul.Tile .Tile_Title,
-.Verde.Tile .Tile_Subtitle, .Azul.Tile .Tile_Subtitle { top: 0; }
+.Verde.Tile .Tile_Subtitle, .Azul.Tile .Tile_Subtitle {
+    color: #ffffff;
+    top: 0;
+}
+
+.Light.Tile .WebCon_Sizer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    border-left: 6px solid var(--fwa-verde);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    cursor: default;
+}
+
+.Light.Tile .Tile_Title,
+.Light.Tile .Tile_Subtitle {
+    top: 0;
+}
+
+.Light.Tile .Tile_Title {
+    color: var(--fwa-verde-oscuro);
+}
+
+.WebList .WebList_Body .WebList_Row:hover {
+    background-color: var(--df-MainLight4);
+    transition: background-color 0.15s;
+}
+
+.MobileList.WebList .WebList_Body .WebList_Row td.RowCaption {
+    color: var(--fwa-verde-oscuro);
+    font-weight: 600;
+}
+
+.WebList .WebList_Head .WebList_ColHead {
+    font-weight: 600;
+    color: var(--fwa-verde-oscuro);
+}
+
+.WebApp .WebControl > div > label {
+    font-weight: 500;
+    color: #455a64;
+}
+
+.WebControl.Web_Enabled.WebCon_Focus > div > div > .WebFrm_Wrapper {
+    box-shadow: 0 0 0 3px var(--df-MainLight3);
+}
+
+.WebButton button {
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.LoginTitulo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--fwa-verde-oscuro);
+    padding: 20px 0;
+}
+
+.WebButton.Web_Enabled button:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.20);
+}
+
 .ZonaDrop {
     min-height: 200px;
 }

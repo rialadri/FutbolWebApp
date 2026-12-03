@@ -15,3 +15,7 @@ IdeSrc/*.dsk
 
 # Bloqueo de Studio mientras está abierto
 IdeSrc/Workspace.loc
+
+#Caché
+IdeSrc/*.mtd
+Data/*.cch

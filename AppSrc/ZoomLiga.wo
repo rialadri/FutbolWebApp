@@ -13,6 +13,10 @@ Use cWebButton.pkg
 Use cWebList.pkg
 Use cWebColumn.pkg
 Use cequipoDataDictionary.dd
+Use centrenadorDataDictionary.dd
+Use cjugadorDataDictionary.dd
+Use cposicionDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
 
 Register_Object oSelectEquipo
 
@@ -30,6 +34,25 @@ Object oZoomLiga is a cWebView
     Object oequipo_DD is a cequipoDataDictionary
         Set DDO_Server to oliga_DD
         Set Constrain_File to liga.File_Number
+    End_Object
+
+    Object oentrenador_DD is a centrenadorDataDictionary
+        Set DDO_Server to oequipo_DD
+        Set Constrain_File to equipo.File_Number
+    End_Object
+
+    Object ojugador_DD is a cjugadorDataDictionary
+        Set DDO_Server to oequipo_DD
+        Set Constrain_File to equipo.File_Number
+    End_Object
+
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object
+
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server to ojugador_DD
+        Set DDO_Server to oposicion_DD
+        Set Constrain_File to jugador.File_Number
     End_Object
 
     Set Main_DD To oliga_DD
@@ -149,6 +172,8 @@ Object oZoomLiga is a cWebView
         Get Server to hoDD
         Get GetNavigateData to NavigateData
         Get HasRecord of hoDD to bHasRecord
+
+        WebSet pbReadOnly of oligaNombre to bHasRecord
 
         // let's hide all buttons and then Show the ones we want
         WebSet pbRender of oEditBtn to False

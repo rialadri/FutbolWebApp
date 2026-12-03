@@ -1,4 +1,5 @@
 ﻿Use DataDict.pkg
+Use NacionalidadTable.pkg
 
 Open jugador
 Open jugadorposicion
@@ -11,6 +12,8 @@ Class cjugadorDataDictionary is a DataDictionary
         Set Main_File to jugador.File_Number
 
         Set Add_Server_File to equipo.File_Number
+        
+        Set ParentNullAllowed equipo.File_Number to True
 
         Set Add_Client_File to jugadorposicion.File_Number
 
@@ -28,9 +31,18 @@ Class cjugadorDataDictionary is a DataDictionary
         Set Field_Label_Short Field jugador.Apellido to "Apellido"
 
         Set Field_Label_Short Field jugador.Nacionalidad to "Nacionalidad"
+        
+        Set Field_Value_Table Field jugador.Nacionalidad to oNacionalidadTable
 
         Set Field_Label_Short Field jugador.EquipoID to "Equipo"
 
     End_Procedure
-
+    
+    Procedure Attach_Main_File
+        Forward Send Attach_Main_File
+        If (jugador.EquipoID = 0) Begin
+            Set_Attribute DF_FIELD_IS_NULL of jugador.File_Number 5 to True
+        End
+    End_Procedure
+    
 End_Class

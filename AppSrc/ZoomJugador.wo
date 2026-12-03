@@ -7,13 +7,18 @@ Use cWebPanel.pkg
 Use cWebMenuGroup.pkg
 Use cWebMenuItem.pkg
 Use cWebForm.pkg
+Use cWebCombo.pkg
 Use SelectEquipo.wo
+
 
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 Use cjugadorDataDictionary.dd
+Use cposicionDataDictionary.dd
+Use cjugadorposicionDataDictionary.dd
 Use cWebButton.pkg
 Use SelectPosicion.wo
+Use SelectJugadorPosicion.wo
 
 Object oZoomJugador is a cWebView
     Set piColumnCount to 12
@@ -33,6 +38,15 @@ Object oZoomJugador is a cWebView
 
     Object ojugador_DD is a cjugadorDataDictionary
         Set DDO_Server To oequipo_DD
+    End_Object 
+
+    Object oposicion_DD is a cposicionDataDictionary
+    End_Object 
+
+    Object ojugadorposicion_DD is a cjugadorposicionDataDictionary
+        Set DDO_Server To ojugador_DD
+        Set DDO_Server To oposicion_DD
+        Set Constrain_File To jugador.File_Number
     End_Object 
 
     Set Main_DD To ojugador_DD
@@ -59,7 +73,7 @@ Object oZoomJugador is a cWebView
             Set psLabel to "Apellido"
         End_Object 
 
-        Object ojugadorNacionalidad is a cWebForm
+        Object ojugadorNacionalidad is a cWebCombo
             Entry_Item jugador.Nacionalidad
             Set piColumnSpan to 8
             Set piColumnIndex to 0
@@ -72,7 +86,7 @@ Object oZoomJugador is a cWebView
             Set piColumnSpan to 12
             Set piColumnIndex to 0
             Set peLabelPosition to lpTop
-            Set psLabel to "Nombre"
+            Set psLabel to "Equipo"
             Set pbPromptButton to True
 
             WebRegisterPath ntNavigateForward oSelectEquipo
@@ -82,12 +96,12 @@ Object oZoomJugador is a cWebView
             End_Procedure
         End_Object 
 
-        Object oWebButton1 is a cWebButton
+        Object oPosicionesBtn is a cWebButton
             Set piColumnSpan to 3
-            Set psCaption to "Ver Posiciones"
-            
-        WebRegisterPath ntNavigateForwardCustom oSelectPosicion
-        
+            Set psCaption to "Editar posiciones"
+
+            WebRegisterPath ntNavigateForward oSelectJugadorPosicion
+
             Procedure OnClick
                 Send NavigatePath
             End_Procedure
@@ -98,7 +112,7 @@ Object oZoomJugador is a cWebView
 
         Object oSaveBtn is a cWebMenuItem
             Set psCSSClass to "WebSaveMenuItem"
-            Set psCaption to "Save"
+            Set psCaption to "Guardar"
 
             Procedure OnClick
                 Send Request_Save
@@ -108,7 +122,7 @@ Object oZoomJugador is a cWebView
 
         Object oEditBtn is a cWebMenuItem
             Set psCSSClass to "WebEditMenuItem"
-            Set psCaption to "Edit"
+            Set psCaption to "Editar"
             Procedure OnClick
                 Send ChangeEditMode True
                 Send SetActionButtons
@@ -118,7 +132,7 @@ Object oZoomJugador is a cWebView
 
         Object oDeleteBtn is a cWebMenuItem
             Set psCSSClass to "WebDeleteMenuItem"
-            Set psCaption to "Delete"
+            Set psCaption to "Eliminar"
             Set peActionDisplay to adMenu
 
             Procedure OnClick
@@ -129,7 +143,7 @@ Object oZoomJugador is a cWebView
 
         Object oCancelChangesBtn is a cWebMenuItem
             Set psCSSClass to "WebIcon_Refresh"
-            Set psCaption to "Clear Changes"
+            Set psCaption to "Borrar cambios"
             Set peActionDisplay to adMenu
             Procedure OnClick
                 Send RefreshRecord
@@ -147,11 +161,15 @@ Object oZoomJugador is a cWebView
         Get GetNavigateData to NavigateData
         Get HasRecord of hoDD to bHasRecord
 
+        WebSet pbReadOnly of ojugadorNombre to bHasRecord
+        WebSet pbReadOnly of ojugadorApellido to bHasRecord
+
         // let's hide all buttons and then Show the ones we want
         WebSet pbRender of oEditBtn to False
         WebSet pbRender of oSaveBtn to False
         WebSet pbRender of oCancelChangesBtn to False
         WebSet pbRender of oDeleteBtn to False
+        WebSet pbRender of oPosicionesBtn to bHasRecord
 
         If (NavigateData.bReadOnly) Begin
             WebSet pbRender of oEditBtn to True
@@ -192,6 +210,14 @@ Object oZoomJugador is a cWebView
         Case End
 
         Send SetActionButtons
+
+        If (HasRecord(ojugador_DD)) Begin
+            Send SetHeaderCaption ("Jugador: " + Trim(jugador.Nombre) * Trim(jugador.Apellido))
+            Send SetBreadcrumbCaption (Trim(jugador.Nombre) * Trim(jugador.Apellido))
+        End
+        Else Begin
+            Send SetHeaderCaption "Nuevo jugador"
+        End
 
     End_Procedure
 
